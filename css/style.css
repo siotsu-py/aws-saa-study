@@ -137,6 +137,8 @@ body.sheet-on .k {
   background: var(--red);
   color: transparent;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
   padding: 0 .15em;

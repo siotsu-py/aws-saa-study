@@ -369,16 +369,20 @@
       updateSheet();
     });
 
-    function flip(target) {
-      if (!sheetOn || !target || !target.classList || !target.classList.contains('k')) return false;
-      target.classList.toggle('open');
+    function flip(el) {
+      if (!sheetOn) return false;
+      el.classList.toggle('open');
       updateSheet();
       return true;
     }
-    article.addEventListener('click', function (e) { flip(e.target); });
-    article.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      if (flip(e.target)) e.preventDefault();
+    // 語句 1 つずつに直接ハンドラを付ける。iOS の Safari は、親要素にまとめて付けた
+    // クリック処理を、ボタンやリンク以外の要素へのタップでは呼ばないことがある
+    terms.forEach(function (el) {
+      el.addEventListener('click', function () { flip(el); });
+      el.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (flip(el)) e.preventDefault();
+      });
     });
 
     var readBtn = h('button', { class: 'btn', type: 'button' });
